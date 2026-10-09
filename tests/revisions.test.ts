@@ -4,7 +4,12 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ensureHistory, isShallowClone } from "../src/git.ts";
-import { createRevisions, pageRevisions, readSiteRevision } from "../src/revisions.ts";
+import {
+  createRevisions,
+  normalizeCommitDate,
+  pageRevisions,
+  readSiteRevision,
+} from "../src/revisions.ts";
 
 const run = (cwd: string, args: string[]) =>
   execFileSync("git", args, {
@@ -84,6 +89,13 @@ describe("site revision", () => {
     expect(rev.commitShort).toBe(rev.commit!.slice(0, 7));
     expect(rev.dateModified).toBe("2026-01-02T00:00:00+00:00");
     expect(rev.dateModifiedSource).toBe("commit");
+  });
+
+  test("prints a UTC commit date the same way whichever git wrote it", () => {
+    // git 2.50 writes `Z`, earlier versions `+00:00`; the IndexNow diff compares strings.
+    expect(normalizeCommitDate("2026-10-08T12:00:00Z")).toBe("2026-10-08T12:00:00+00:00");
+    expect(normalizeCommitDate("2026-10-08T12:00:00+00:00")).toBe("2026-10-08T12:00:00+00:00");
+    expect(normalizeCommitDate("2026-10-08T05:00:00-07:00")).toBe("2026-10-08T05:00:00-07:00");
   });
 
   test("falls back to the environment's SHA and the build time where git is unreadable", () => {

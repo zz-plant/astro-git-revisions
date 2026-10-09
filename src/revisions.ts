@@ -73,6 +73,16 @@ export function revisionsFor(
 }
 
 /**
+ * git 2.50 writes a UTC `%cI` date as `…Z`; earlier versions wrote
+ * `…+00:00`. Both are ISO 8601, but the IndexNow diff compares lastmod
+ * strings, so one commit must print the same way whichever git built it.
+ * Keeps the `+00:00` form; other offsets pass through.
+ */
+export function normalizeCommitDate(date: string): string {
+  return date.replace(/Z$/, "+00:00");
+}
+
+/**
  * One build-time revision stamp for the machine-readable surfaces (JSON-LD
  * dateModified, a JSON Resume `meta` block, llms.txt). The commit's own
  * date, not the build's, so rebuilding an unchanged site does not advertise
@@ -84,7 +94,8 @@ export function readSiteRevision(options: RevisionsOptions = {}): SiteRevision {
     .map((name) => process.env[name]?.trim())
     .find(Boolean);
   const commit = fromEnv || git(["rev-parse", "HEAD"], options) || null;
-  const commitDate = git(["log", "-1", "--format=%cI"], options);
+  const logged = git(["log", "-1", "--format=%cI"], options);
+  const commitDate = logged ? normalizeCommitDate(logged) : null;
   return {
     commit,
     commitShort: commit ? commit.slice(0, 7) : null,
