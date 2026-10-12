@@ -32,7 +32,7 @@ export async function loadConfig(
         : `No revisions config found in ${cwd} (looked for ${CONFIG_NAMES.join(", ")})`
     );
   }
-  const loaded = (await import(pathToFileURL(file).href)) as {
+  const loaded = (await import(/* @vite-ignore */ pathToFileURL(file).href)) as {
     default?: RevisionsConfig;
   } & RevisionsConfig;
   return { config: loaded.default ?? loaded, file };
