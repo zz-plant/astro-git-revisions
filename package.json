@@ -2,7 +2,16 @@
   "name": "astro-git-revisions",
   "version": "0.1.0",
   "description": "Per-page revision dates from the commit log for Astro sites — dependency-aware (a template plus the data it imports), honest on shallow clones, with housekeeping commits filtered — plus sitemap lastmod and an IndexNow submitter that names only the pages whose lastmod moved.",
+  "author": "Kanav Jain (https://kanav.net)",
   "license": "MIT",
+  "homepage": "https://github.com/zz-plant/astro-git-revisions#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zz-plant/astro-git-revisions.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zz-plant/astro-git-revisions/issues"
+  },
   "type": "module",
   "keywords": [
     "astro",
@@ -11,14 +20,16 @@
     "sitemap",
     "indexnow",
     "revision",
-    "static-site"
+    "static-site",
+    "bun"
   ],
   "bin": {
     "astro-git-revisions": "./src/cli.ts"
   },
   "exports": {
     ".": "./src/index.ts",
-    "./indexnow": "./src/indexnow.ts"
+    "./indexnow": "./src/indexnow.ts",
+    "./package.json": "./package.json"
   },
   "files": [
     "src",
@@ -27,7 +38,8 @@
   ],
   "scripts": {
     "test": "bun test tests",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "bun test tests && bun run typecheck"
   },
   "devDependencies": {
     "@types/bun": "^1.3.14",
@@ -43,5 +55,8 @@
   },
   "engines": {
     "bun": ">=1.2"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
