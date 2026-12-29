@@ -30,8 +30,10 @@ This package:
 ## Install
 
 ```sh
-bun add -d astro-git-revisions
+bun add -d github:zz-plant/astro-git-revisions#main
 ```
+
+This installs from GitHub, because the package isn't on npm yet.
 
 Runs under [Bun](https://bun.sh). Needs `git` on the path at build time.
 
