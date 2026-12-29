@@ -9,6 +9,8 @@ templates, and on a shallow clone (every hosted build by default) `git log -- <f
 answers with the boundary commit for every file, so every page reads as revised on the
 day of the last push.
 
+![The same five pages of ethotechnics.org dated twice. On a shallow clone, git gives December 29, 2026 for every page. After astro-git-revisions ensure-history, the dates differ: December 27, 28, 8 and 8, and September 30.](docs/shallow-clone.svg)
+
 This package:
 
 - **derives a page's sources** rather than mapping them by hand: the page template, the
